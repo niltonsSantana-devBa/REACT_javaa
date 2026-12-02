@@ -1,0 +1,29 @@
+<section>
+  <div>
+    <h1>Cadastrar cliente</h1>
+    <p>Preencha os campos abaixo para cadastrar um novo cliente.</p>
+  </div>
+
+  <form (submit)="cadastrar(); $event.preventDefault()">
+    <div>
+      <label for="nome">Nome:</label>
+      <input #nomeInput type="text" id="nome" [value]="nome()" (input)="nome.set(nomeInput.value)" required>
+    </div>
+
+    <div>
+      <label for="email">Email:</label>
+      <input #emailInput type="email" id="email" [value]="email()" (input)="email.set(emailInput.value)" required>
+    </div>
+
+    <div>
+      <label for="telefone">Telefone:</label>
+      <input #telefoneInput type="text" id="telefone" [value]="telefone()" (input)="telefone.set(telefoneInput.value)" required>
+    </div>
+
+    <button type="submit">Cadastrar</button>
+
+    @if (mensagem()) {
+      <p [class.erro]="erro()">{{ mensagem() }}</p>
+    }
+  </form>
+</section>

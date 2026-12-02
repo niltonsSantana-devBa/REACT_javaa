@@ -1,23 +1,22 @@
 {
-    "usuarios": [
+    "clientes":[
         {
-            "nome": "João Silva",
-            "email": "joao.silva@example.com",
-            "telefone": " 71 98888-9999"
-        },
-
-        {
-            "nome": "Maria Souza",
-            "email": "maria.souza@example.com",
-            "telefone": " 71 98888-9999"
-
+            "id": 1,
+            "nome": "João",
+            "email": "joao@example.com",
+            "telefone": "123456789"
         },
         {
-            "nome": "Pedro Santos",
-            "email": "pedro.santos@example.com",
-            "telefone": " 71 98888-9999"
+            "id": 2,
+            "nome": "Maria",
+            "email": "maria@example.com",
+            "telefone": "987654321"
+        },
+        {
+            "id": 3,
+            "nome": "Pedro",
+            "email": "pedro@example.com",
+            "telefone": "555555555"
         }
-
-
     ]
 }

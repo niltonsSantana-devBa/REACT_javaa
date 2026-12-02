@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive} from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-cabecalho',
@@ -7,6 +7,4 @@ import { RouterLink, RouterLinkActive} from '@angular/router';
   templateUrl: './cabecalho.html',
   styleUrl: './cabecalho.css',
 })
-export class Cabecalho {
-
-}
+export class Cabecalho {}

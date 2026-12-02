@@ -8,9 +8,8 @@ describe('Cadastrar', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Cadastrar]
-    })
-    .compileComponents();
+      imports: [Cadastrar],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Cadastrar);
     component = fixture.componentInstance;
