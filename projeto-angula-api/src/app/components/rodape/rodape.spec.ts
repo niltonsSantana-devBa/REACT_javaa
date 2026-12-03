@@ -8,9 +8,8 @@ describe('Rodape', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Rodape]
-    })
-    .compileComponents();
+      imports: [Rodape],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Rodape);
     component = fixture.componentInstance;
