@@ -9,7 +9,6 @@ import java.util.Optional;
 @Repository
 public interface FuncionarioRepository extends JpaRepository<FuncionarioEntity, Long> {
 
-    Optional<FuncionarioEntity> findEmaill (String email);
-
+    Optional<FuncionarioEntity> findByEmail(String email);
 
 }

@@ -1,6 +1,5 @@
 package senai.att.service;
 
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import senai.att.dto.FuncionarioRequestDto;
@@ -12,22 +11,30 @@ import java.util.List;
 
 @Service
 public class FuncionarioService {
+
     @Autowired
     private FuncionarioRepository repository;
 
-    //GET
-
-    public List<FuncionarioResposnseDto> listTodosFuncionarios(){
+    // GET
+    public List<FuncionarioResposnseDto> listTodosFuncionarios() {
         return repository.findAll()
                 .stream()
-                .map(f -> new FuncionarioResposnseDto(f.getNome(), f.getEmail(), f.getCpf(), f.getSetor(), f.getCargo() ,f.getEndereco()))
+                .map(f -> new FuncionarioResposnseDto(
+                        f.getNome(),
+                        f.getEmail(),
+                        f.getCpf(),
+                        f.getSetor(),
+                        f.getCargo(),
+                        f.getEndereco()
+                ))
                 .toList();
     }
 
-    //post
-    public FuncionarioEntity salvarFuncionario (FuncionarioRequestDto dto) {
-        if (repository.findEmaill(dto.getEmail()).isPresent())
+    // POST
+    public FuncionarioEntity salvarFuncionario(FuncionarioRequestDto dto) {
+        if (repository.findByEmail(dto.getEmail()).isPresent()) {
             throw new IllegalArgumentException("Funcionario ja existe");
+        }
 
         FuncionarioEntity novoFuncionario = new FuncionarioEntity();
         novoFuncionario.setNome(dto.getNome());
@@ -40,23 +47,27 @@ public class FuncionarioService {
         return repository.save(novoFuncionario);
     }
 
-    //Put
-    public FuncionarioEntity atualizarFuncionario(Long id, @Valid FuncionarioRequestDto funcionario){
-        if (!repository.existsById(id))
-            throw new IllegalArgumentException("Funcionario não encontrado");
-        return repository.save(funcionario);
+    // PUT
+    public FuncionarioEntity atualizarFuncionario(Long id, FuncionarioRequestDto dto) {
+        FuncionarioEntity funcionarioExistente = repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Funcionario não encontrado"));
+
+        funcionarioExistente.setNome(dto.getNome());
+        funcionarioExistente.setCpf(dto.getCpf());
+        funcionarioExistente.setEmail(dto.getEmail());
+        funcionarioExistente.setSetor(dto.getSetor());
+        funcionarioExistente.setCargo(dto.getCargo());
+        funcionarioExistente.setEndereco(dto.getEndereco());
+
+        return repository.save(funcionarioExistente);
     }
 
-    //Delete
-    public void deletarFuncionario(Long id){
-        if (!repository.existsById(id))
-             throw new IllegalArgumentException("Funcionario não encontrado");
+    // DELETE
+    public void deletarFuncionario(Long id) {
+        if (!repository.existsById(id)) {
+            throw new IllegalArgumentException("Funcionario não encontrado");
+        }
 
         repository.deleteById(id);
     }
-
-
-
-
-
 }
